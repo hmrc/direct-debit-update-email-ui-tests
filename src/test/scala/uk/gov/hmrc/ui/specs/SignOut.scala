@@ -37,7 +37,7 @@ class SignOut extends BaseSpec {
       TestOnlyStartPage.clickStartNow()
 
       When("The user is on the Check or Change Email Address Page")
-      CheckOrChangeEmailAddressPage.pageLoaded()
+      CheckOrChangeEmailAddressPage.pageLoaded("paye")
       CheckOrChangeEmailAddressPage.emailAddressDisplayed("testEmail")
 
       And("And Clicks Sign Out")

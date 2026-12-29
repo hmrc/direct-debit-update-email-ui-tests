@@ -35,8 +35,8 @@ object CheckOrChangeEmailAddressPage extends BasePage {
     val main: By = By.id("main-content")
     emailType match {
       case "testEmail" => getText(main).contains(testEmail)
-      case "stored"    => getText(main).contains(storedEmail)
-      case "valid"     => getText(main).contains(validEmail)
+      case "stored" => getText(main).contains(storedEmail)
+      case "valid" => getText(main).contains(validEmail)
     }
   }
 
@@ -44,8 +44,8 @@ object CheckOrChangeEmailAddressPage extends BasePage {
     val radio: By = By.xpath("//*[@id=\"main-content\"]/div/div/div[1]/form/div/fieldset/div/div[3]/label")
     emailType match {
       case "testEmail" => getText(radio).contains(testEmail)
-      case "stored"    => getText(radio).contains(storedEmail)
-      case "valid"     => getText(radio).contains(validEmail)
+      case "stored" => getText(radio).contains(storedEmail)
+      case "valid" => getText(radio).contains(validEmail)
     }
   }
   //
@@ -66,16 +66,16 @@ object CheckOrChangeEmailAddressPage extends BasePage {
   def enterEmailAddress(email: String): Unit = {
     val emailField: By = By.id("newEmailInput")
     email match {
-      case "without@"   => sendKeys(emailField, emailWithoutAt)
-      case "valid"      => sendKeys(emailField, validEmail)
-      case "verified"   => sendKeys(emailField, verifiedEmail)
+      case "without@" => sendKeys(emailField, emailWithoutAt)
+      case "valid" => sendKeys(emailField, validEmail)
+      case "verified" => sendKeys(emailField, verifiedEmail)
       case "verifiable" => sendKeys(emailField, verifiableEmail)
-      case other        => sendKeys(emailField, email)
+      case other => sendKeys(emailField, email)
     }
   }
 
-  def enterNumberEmailAddress(numberofEmails: Int): Unit = {
-    pageLoaded()
+  def enterNumberEmailAddress(numberofEmails: Int, regime: String): Unit = {
+    pageLoaded(regime)
     CheckOrChangeEmailAddressPage.selectDifferentEmailAddress()
     val emailField: By = By.id("newEmailInput")
     for (count <- 1 to numberofEmails) {
@@ -103,12 +103,28 @@ object CheckOrChangeEmailAddressPage extends BasePage {
     click(languageSelector)
   }
 
-  def pageLoaded(): Unit =
-    fluentWait.until(
-      ExpectedConditions.titleIs(
-        "Check or change your email address - Check or change your Direct Debit email address - GOV.UK"
-      )
-    )
+  def pageLoaded(regime: String): Unit = {
+    regime match {
+      case "paye" =>
+        fluentWait.until(
+          ExpectedConditions.titleIs(
+            s"Check or change your email address - Check or change your Direct Debit email address for Employers' PAYE  - GOV.UK"
+          )
+        )
+      case "ccl" =>
+        fluentWait.until(
+          ExpectedConditions.titleIs(
+            s"Check or change your email address - Check or change your Direct Debit email address for Climate Change Levy - GOV.UK"
+          )
+        )
+      case _ =>
+        fluentWait.until(
+          ExpectedConditions.titleIs(
+            s"Check or change your email address - Check or change your Direct Debit email address - GOV.UK"
+          )
+        )
+    }
+  }
 
   def errorPageLoaded(): Unit =
     fluentWait.until(
@@ -125,24 +141,24 @@ object CheckOrChangeEmailAddressPage extends BasePage {
   def govPageLoaded(): Unit =
     fluentWait.until(ExpectedConditions.urlContains("https://www.gov.uk/"))
 
-  def tooManySameEmails(times: Int): Unit = {
-    pageLoaded()
+  def tooManySameEmails(times: Int, regime: String): Unit = {
+    pageLoaded(regime)
     selectStoredEmail()
     for (_ <- 2 to times) {
-      pageLoaded()
+      pageLoaded(regime)
       clickContinue()
       EnterCodeToConfirmPage.pageLoaded()
       EnterCodeToConfirmPage.clickBack()
     }
-    pageLoaded()
+    pageLoaded(regime)
     clickContinue()
   }
 
-  def tooManyDifferentEmails(times: Int): Unit = {
-    pageLoaded()
+  def tooManyDifferentEmails(times: Int, regime: String): Unit = {
+    pageLoaded(regime)
     selectDifferentEmailAddress()
     for (count <- 1 to times) {
-      pageLoaded()
+      pageLoaded(regime)
       enterEmailAddress("test" + count + "@email.com")
       clickContinue()
       if (count != times)

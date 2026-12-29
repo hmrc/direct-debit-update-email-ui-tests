@@ -38,7 +38,7 @@ class HappyPath extends BaseSpec {
       TestOnlyStartPage.clickStartNow()
 
       When("The user is on the Check or Change Email Address Page")
-      CheckOrChangeEmailAddressPage.pageLoaded()
+      CheckOrChangeEmailAddressPage.pageLoaded("paye")
       CheckOrChangeEmailAddressPage.emailAddressDisplayed("testEmail")
 
       Then("The email address is displayed in the radio buttons text")
@@ -59,7 +59,7 @@ class HappyPath extends BaseSpec {
       TestOnlyStartPage.clickStartNow()
 
       When("The user is on the Check or Change Email Address Page")
-      CheckOrChangeEmailAddressPage.pageLoaded()
+      CheckOrChangeEmailAddressPage.pageLoaded("ccl")
       CheckOrChangeEmailAddressPage.emailAddressDisplayed("testEmail")
 
       Then("The email address is displayed in the radio buttons text")
@@ -83,7 +83,7 @@ class HappyPath extends BaseSpec {
       TestOnlyStartPage.clickStartNow()
 
       When("The user is on the Check or Change Email Address Page")
-      CheckOrChangeEmailAddressPage.pageLoaded()
+      CheckOrChangeEmailAddressPage.pageLoaded("paye")
       CheckOrChangeEmailAddressPage.emailAddressDisplayed("testEmail")
 
       Then("The email address is displayed in the radio buttons text")
@@ -104,7 +104,7 @@ class HappyPath extends BaseSpec {
       TestOnlyStartPage.clickStartNow()
 
       When("The user is on the Check or Change Email Address Page")
-      CheckOrChangeEmailAddressPage.pageLoaded()
+      CheckOrChangeEmailAddressPage.pageLoaded("paye")
       CheckOrChangeEmailAddressPage.emailAddressDisplayed("testEmail")
 
       Then("The email address is displayed in the radio buttons text")
@@ -128,7 +128,7 @@ class HappyPath extends BaseSpec {
       TestOnlyStartPage.clickStartNow()
 
       When("The user is on the Check or Change Email Address Page")
-      CheckOrChangeEmailAddressPage.pageLoaded()
+      CheckOrChangeEmailAddressPage.pageLoaded("paye")
       CheckOrChangeEmailAddressPage.emailAddressDisplayed("testEmail")
 
       Then("The email address is displayed in the radio buttons text")
@@ -149,7 +149,7 @@ class HappyPath extends BaseSpec {
       TestOnlyStartPage.clickStartNow()
 
       When("The user is on the Check or Change Email Address Page and clicks back link")
-      CheckOrChangeEmailAddressPage.pageLoaded()
+      CheckOrChangeEmailAddressPage.pageLoaded("paye")
       CheckOrChangeEmailAddressPage.clickBack()
 
       Then("The user should be on the Test Only Back Page")
@@ -170,7 +170,7 @@ class HappyPath extends BaseSpec {
       TestOnlyStartPage.clickStartNow()
 
       When("The user enters a different valid email address on the Check or Change Email Address Page")
-      CheckOrChangeEmailAddressPage.pageLoaded()
+      CheckOrChangeEmailAddressPage.pageLoaded("paye")
       CheckOrChangeEmailAddressPage.selectDifferentEmailAddress()
       CheckOrChangeEmailAddressPage.enterEmailAddress("valid")
       CheckOrChangeEmailAddressPage.clickContinue()
@@ -211,7 +211,7 @@ class HappyPath extends BaseSpec {
       TestOnlyStartPage.clickStartNow()
 
       When("The user enters a different valid email address on the Check or Change Email Address Page")
-      CheckOrChangeEmailAddressPage.pageLoaded()
+      CheckOrChangeEmailAddressPage.pageLoaded("paye")
       CheckOrChangeEmailAddressPage.selectDifferentEmailAddress()
       CheckOrChangeEmailAddressPage.enterEmailAddress("valid")
       CheckOrChangeEmailAddressPage.clickContinue()
@@ -249,7 +249,7 @@ class HappyPath extends BaseSpec {
       TestOnlyStartPage.clickStartNow()
 
       When("The user enters a different valid email address on the Check or Change Email Address Page")
-      CheckOrChangeEmailAddressPage.pageLoaded()
+      CheckOrChangeEmailAddressPage.pageLoaded("paye")
       CheckOrChangeEmailAddressPage.selectDifferentEmailAddress()
       CheckOrChangeEmailAddressPage.enterEmailAddress("valid")
       CheckOrChangeEmailAddressPage.clickContinue()
@@ -287,7 +287,7 @@ class HappyPath extends BaseSpec {
       TestOnlyStartPage.clickStartNow()
 
       When("The user enters a different valid email address on the Check or Change Email Address Page")
-      CheckOrChangeEmailAddressPage.pageLoaded()
+      CheckOrChangeEmailAddressPage.pageLoaded("paye")
       CheckOrChangeEmailAddressPage.selectDifferentEmailAddress()
       CheckOrChangeEmailAddressPage.enterEmailAddress("valid")
       CheckOrChangeEmailAddressPage.clickContinue()
@@ -325,7 +325,7 @@ class HappyPath extends BaseSpec {
       TestOnlyStartPage.clickStartNow()
 
       When("The user enters a different valid email address on the Check or Change Email Address Page")
-      CheckOrChangeEmailAddressPage.pageLoaded()
+      CheckOrChangeEmailAddressPage.pageLoaded("paye")
       CheckOrChangeEmailAddressPage.selectStoredEmail()
       CheckOrChangeEmailAddressPage.clickContinue()
 
@@ -361,7 +361,7 @@ class HappyPath extends BaseSpec {
       TestOnlyStartPage.clickStartNow()
 
       When("The user enters a different valid email address on the Check or Change Email Address Page")
-      CheckOrChangeEmailAddressPage.pageLoaded()
+      CheckOrChangeEmailAddressPage.pageLoaded("paye")
       CheckOrChangeEmailAddressPage.selectStoredEmail()
       CheckOrChangeEmailAddressPage.clickContinue()
 
@@ -397,7 +397,7 @@ class HappyPath extends BaseSpec {
       TestOnlyStartPage.clickStartNow()
 
       When("The user enters a different valid email address on the Check or Change Email Address Page")
-      CheckOrChangeEmailAddressPage.pageLoaded()
+      CheckOrChangeEmailAddressPage.pageLoaded("paye")
       CheckOrChangeEmailAddressPage.selectStoredEmail()
       CheckOrChangeEmailAddressPage.clickContinue()
 
@@ -433,7 +433,7 @@ class HappyPath extends BaseSpec {
       TestOnlyStartPage.clickStartNow()
 
       When("The user enters a different valid email address on the Check or Change Email Address Page")
-      CheckOrChangeEmailAddressPage.pageLoaded()
+      CheckOrChangeEmailAddressPage.pageLoaded("paye")
       CheckOrChangeEmailAddressPage.selectStoredEmail()
       CheckOrChangeEmailAddressPage.clickContinue()
 
@@ -469,7 +469,7 @@ class HappyPath extends BaseSpec {
       TestOnlyStartPage.clickStartNow()
 
       When("The user enters a different valid email address on the Check or Change Email Address Page")
-      CheckOrChangeEmailAddressPage.pageLoaded()
+      CheckOrChangeEmailAddressPage.pageLoaded("paye")
       CheckOrChangeEmailAddressPage.selectStoredEmail()
       CheckOrChangeEmailAddressPage.clickContinue()
 
@@ -485,7 +485,7 @@ class HappyPath extends BaseSpec {
 
       And("Submits 9 other email address and then tries the stored email address")
       CheckOrChangeEmailAddressPage.selectDifferentEmailAddress()
-      CheckOrChangeEmailAddressPage.enterNumberEmailAddress(9)
+      CheckOrChangeEmailAddressPage.enterNumberEmailAddress(9, "paye")
       EnterCodeToConfirmPage.tooManyEmailsPageLoaded()
 
       When("The user goes back to the Check or Change Email Address Page")

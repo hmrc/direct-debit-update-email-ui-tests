@@ -37,7 +37,7 @@ class ErrorPages extends BaseSpec {
       TestOnlyStartPage.clickStartNow()
 
       When("The user is on the Check or Change Email Address Page and does not select an email")
-      CheckOrChangeEmailAddressPage.pageLoaded()
+      CheckOrChangeEmailAddressPage.pageLoaded("paye")
       CheckOrChangeEmailAddressPage.clickContinue()
 
       Then("The the user is presented with Select an email address error message")
@@ -58,7 +58,7 @@ class ErrorPages extends BaseSpec {
       TestOnlyStartPage.clickStartNow()
 
       When("The user selects stored email address on the Check or Change Email Address Page")
-      CheckOrChangeEmailAddressPage.pageLoaded()
+      CheckOrChangeEmailAddressPage.pageLoaded("paye")
       CheckOrChangeEmailAddressPage.selectStoredEmail()
       CheckOrChangeEmailAddressPage.clickContinue()
 
@@ -84,8 +84,8 @@ class ErrorPages extends BaseSpec {
       TestOnlyStartPage.clickStartNow()
 
       When("The user tries to verify the same email address on the Check or Change Email Address Page 6 times")
-      CheckOrChangeEmailAddressPage.pageLoaded()
-      CheckOrChangeEmailAddressPage.tooManySameEmails(6)
+      CheckOrChangeEmailAddressPage.pageLoaded("paye")
+      CheckOrChangeEmailAddressPage.tooManySameEmails(6, "paye")
 
       Then("Too many email verify attempts page shows")
       EnterCodeToConfirmPage.tooManySameEmailsPageLoaded()
@@ -105,8 +105,8 @@ class ErrorPages extends BaseSpec {
       TestOnlyStartPage.clickStartNow()
 
       When("The user tries to verify a different email address on the Check or Change Email Address Page 10 times")
-      CheckOrChangeEmailAddressPage.pageLoaded()
-      CheckOrChangeEmailAddressPage.tooManyDifferentEmails(10)
+      CheckOrChangeEmailAddressPage.pageLoaded("paye")
+      CheckOrChangeEmailAddressPage.tooManyDifferentEmails(10, "paye")
 
       Then("Too many different email verify attempts page shows")
       EnterCodeToConfirmPage.tooManyEmailsPageLoaded()
@@ -126,7 +126,7 @@ class ErrorPages extends BaseSpec {
       TestOnlyStartPage.clickStartNow()
 
       When("The user enters test0@email.com in Use a different email address")
-      CheckOrChangeEmailAddressPage.pageLoaded()
+      CheckOrChangeEmailAddressPage.pageLoaded("paye")
       CheckOrChangeEmailAddressPage.selectDifferentEmailAddress()
       CheckOrChangeEmailAddressPage.enterEmailAddress("test0@email.com")
       CheckOrChangeEmailAddressPage.clickContinue()
@@ -140,14 +140,14 @@ class ErrorPages extends BaseSpec {
       CheckOrChangeEmailAddressPage.goToCheckOrChangePage()
 
       When("The user enters 9 more different email address attempts")
-      CheckOrChangeEmailAddressPage.tooManyDifferentEmails(9)
+      CheckOrChangeEmailAddressPage.tooManyDifferentEmails(9, "paye")
       EnterCodeToConfirmPage.tooManyEmailsPageLoaded()
 
       When("The user goes back to the Check or Change Email Address Page")
       CheckOrChangeEmailAddressPage.goToCheckOrChangePage()
 
       When("The user enters test0@email.com in Use a different email address")
-      CheckOrChangeEmailAddressPage.pageLoaded()
+      CheckOrChangeEmailAddressPage.pageLoaded("paye")
       CheckOrChangeEmailAddressPage.selectDifferentEmailAddress()
       CheckOrChangeEmailAddressPage.enterEmailAddress("test0@email.com")
       CheckOrChangeEmailAddressPage.clickContinue()
@@ -170,7 +170,7 @@ class ErrorPages extends BaseSpec {
       TestOnlyStartPage.clickStartNow()
 
       When("The user is on the Check or Change Email Address Page and does not enter a different email")
-      CheckOrChangeEmailAddressPage.pageLoaded()
+      CheckOrChangeEmailAddressPage.pageLoaded("paye")
       CheckOrChangeEmailAddressPage.selectDifferentEmailAddress()
       CheckOrChangeEmailAddressPage.clickContinue()
 
@@ -192,7 +192,7 @@ class ErrorPages extends BaseSpec {
       TestOnlyStartPage.clickStartNow()
 
       When("The user is on the Check or Change Email Address Page and does not enter a different email")
-      CheckOrChangeEmailAddressPage.pageLoaded()
+      CheckOrChangeEmailAddressPage.pageLoaded("paye")
       CheckOrChangeEmailAddressPage.selectDifferentEmailAddress()
       CheckOrChangeEmailAddressPage.enterEmailAddress("hello.com")
       CheckOrChangeEmailAddressPage.clickContinue()

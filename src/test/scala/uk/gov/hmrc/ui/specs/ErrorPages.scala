@@ -192,7 +192,7 @@ class ErrorPages extends BaseSpec {
       TestOnlyStartPage.clickStartNow()
 
       When("The user is on the Check or Change Email Address Page and does not enter a different email")
-      CheckOrChangeEmailAddressPage.pageLoaded("paye")
+      CheckOrChangeEmailAddressPage.pageLoaded("paye") 
       CheckOrChangeEmailAddressPage.selectDifferentEmailAddress()
       CheckOrChangeEmailAddressPage.enterEmailAddress("hello.com")
       CheckOrChangeEmailAddressPage.clickContinue()

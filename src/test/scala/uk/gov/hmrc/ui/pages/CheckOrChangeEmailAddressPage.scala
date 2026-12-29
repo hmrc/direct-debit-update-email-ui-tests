@@ -108,7 +108,7 @@ object CheckOrChangeEmailAddressPage extends BasePage {
       case "paye" =>
         fluentWait.until(
           ExpectedConditions.titleIs(
-            s"Check or change your email address - Check or change your Direct Debit email address for Employers' PAYE  - GOV.UK"
+            s"Check or change your email address - Check or change your Direct Debit email address for Employers' PAYE - GOV.UK"
           )
         )
       case "ccl"  =>

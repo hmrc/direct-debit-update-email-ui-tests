@@ -41,7 +41,7 @@ class ErrorPages extends BaseSpec {
       CheckOrChangeEmailAddressPage.clickContinue()
 
       Then("The the user is presented with Select an email address error message")
-      CheckOrChangeEmailAddressPage.errorPageLoaded()
+      CheckOrChangeEmailAddressPage.errorPageLoaded("paye")
     }
 
     Scenario("Too many incorrect passcode error page", allTests) {
@@ -175,7 +175,7 @@ class ErrorPages extends BaseSpec {
       CheckOrChangeEmailAddressPage.clickContinue()
 
       Then("The the user is presented with Select an email address error message")
-      CheckOrChangeEmailAddressPage.errorPageLoaded()
+      CheckOrChangeEmailAddressPage.errorPageLoaded("paye")
     }
 
     Scenario("User does not provide a valid email address in the new email address field", allTests) {
@@ -198,7 +198,7 @@ class ErrorPages extends BaseSpec {
       CheckOrChangeEmailAddressPage.clickContinue()
 
       Then("The the user is presented with Select an email address error message")
-      CheckOrChangeEmailAddressPage.errorPageLoaded()
+      CheckOrChangeEmailAddressPage.errorPageLoaded("paye")
     }
   }
 }

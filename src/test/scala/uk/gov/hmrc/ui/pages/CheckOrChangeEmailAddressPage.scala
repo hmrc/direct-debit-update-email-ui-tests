@@ -125,12 +125,27 @@ object CheckOrChangeEmailAddressPage extends BasePage {
         )
     }
 
-  def errorPageLoaded(): Unit =
-    fluentWait.until(
-      ExpectedConditions.titleIs(
-        "Error: Check or change your email address - Check or change your Direct Debit email address - GOV.UK"
-      )
-    )
+  def errorPageLoaded(regime: String): Unit =
+    regime match {
+      case "paye" =>
+        fluentWait.until(
+          ExpectedConditions.titleIs(
+            s"Error: Check or change your email address - Check or change your Direct Debit email address for Employers' PAYE - GOV.UK"
+          )
+        )
+      case "ccl"  =>
+        fluentWait.until(
+          ExpectedConditions.titleIs(
+            s"Error: Check or change your email address - Check or change your Direct Debit email address for Climate Change Levy - GOV.UK"
+          )
+        )
+      case _      =>
+        fluentWait.until(
+          ExpectedConditions.titleIs(
+            s"Error: Check or change your email address - Check or change your Direct Debit email address - GOV.UK"
+          )
+        )
+    }
 
   def clickSignOut(): Unit = {
     val signOut: By = By.cssSelector("body > header > div > div > nav > a")

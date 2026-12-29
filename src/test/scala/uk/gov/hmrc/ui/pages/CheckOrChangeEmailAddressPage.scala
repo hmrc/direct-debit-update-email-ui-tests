@@ -35,8 +35,8 @@ object CheckOrChangeEmailAddressPage extends BasePage {
     val main: By = By.id("main-content")
     emailType match {
       case "testEmail" => getText(main).contains(testEmail)
-      case "stored" => getText(main).contains(storedEmail)
-      case "valid" => getText(main).contains(validEmail)
+      case "stored"    => getText(main).contains(storedEmail)
+      case "valid"     => getText(main).contains(validEmail)
     }
   }
 
@@ -44,8 +44,8 @@ object CheckOrChangeEmailAddressPage extends BasePage {
     val radio: By = By.xpath("//*[@id=\"main-content\"]/div/div/div[1]/form/div/fieldset/div/div[3]/label")
     emailType match {
       case "testEmail" => getText(radio).contains(testEmail)
-      case "stored" => getText(radio).contains(storedEmail)
-      case "valid" => getText(radio).contains(validEmail)
+      case "stored"    => getText(radio).contains(storedEmail)
+      case "valid"     => getText(radio).contains(validEmail)
     }
   }
   //
@@ -66,11 +66,11 @@ object CheckOrChangeEmailAddressPage extends BasePage {
   def enterEmailAddress(email: String): Unit = {
     val emailField: By = By.id("newEmailInput")
     email match {
-      case "without@" => sendKeys(emailField, emailWithoutAt)
-      case "valid" => sendKeys(emailField, validEmail)
-      case "verified" => sendKeys(emailField, verifiedEmail)
+      case "without@"   => sendKeys(emailField, emailWithoutAt)
+      case "valid"      => sendKeys(emailField, validEmail)
+      case "verified"   => sendKeys(emailField, verifiedEmail)
       case "verifiable" => sendKeys(emailField, verifiableEmail)
-      case other => sendKeys(emailField, email)
+      case other        => sendKeys(emailField, email)
     }
   }
 
@@ -103,7 +103,7 @@ object CheckOrChangeEmailAddressPage extends BasePage {
     click(languageSelector)
   }
 
-  def pageLoaded(regime: String): Unit = {
+  def pageLoaded(regime: String): Unit =
     regime match {
       case "paye" =>
         fluentWait.until(
@@ -111,20 +111,19 @@ object CheckOrChangeEmailAddressPage extends BasePage {
             s"Check or change your email address - Check or change your Direct Debit email address for Employers' PAYE  - GOV.UK"
           )
         )
-      case "ccl" =>
+      case "ccl"  =>
         fluentWait.until(
           ExpectedConditions.titleIs(
             s"Check or change your email address - Check or change your Direct Debit email address for Climate Change Levy - GOV.UK"
           )
         )
-      case _ =>
+      case _      =>
         fluentWait.until(
           ExpectedConditions.titleIs(
             s"Check or change your email address - Check or change your Direct Debit email address - GOV.UK"
           )
         )
     }
-  }
 
   def errorPageLoaded(): Unit =
     fluentWait.until(

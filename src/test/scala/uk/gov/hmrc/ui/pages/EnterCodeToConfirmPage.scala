@@ -59,7 +59,7 @@ object EnterCodeToConfirmPage extends BasePage {
       ExpectedConditions.titleIs("Enter code to confirm your email address - Email Verification - GOV.UK")
     )
 
-    def pageLoaded(regime: String): Unit = {
+    def pageLoaded(regime: String): Unit =
       regime match {
         case "paye" =>
           fluentWait.until(
@@ -67,21 +67,19 @@ object EnterCodeToConfirmPage extends BasePage {
               s"Enter code to confirm your email address - Check or change your Direct Debit email address for Employers' PAYE  - GOV.UK"
             )
           )
-        case "ccl" =>
+        case "ccl"  =>
           fluentWait.until(
             ExpectedConditions.titleIs(
               s"Enter code to confirm your email address - Check or change your Direct Debit email address for Climate Change Levy - GOV.UK"
             )
           )
-        case _ =>
+        case _      =>
           fluentWait.until(
             ExpectedConditions.titleIs(
               s"Enter code to confirm your email address - Check or change your Direct Debit email address - GOV.UK"
             )
           )
       }
-    }
-
 
   private val passCodeurl: String = TestEnvironment.url("direct-debit-verify-email-frontend")
 
